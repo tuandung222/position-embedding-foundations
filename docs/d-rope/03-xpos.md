@@ -4,6 +4,10 @@
     - Nhận ra xPos là nghiệm $M = \zeta R(\theta)$ trong Định lý D1.2.
     - Phân biệt được hai thứ thường bị gộp làm một: **logit** suy giảm về 0 và **attention** suy giảm về 0.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - xPos thêm hệ số giảm theo khoảng cách vào RoPE, và được thiết kế cho mô hình đọc từ trái sang phải.
+    - Điểm khớp giảm về 0 không có nghĩa là token xa bị loại. Rất nhiều token xa cộng lại vẫn chiếm phần lớn trọng số.
+
 !!! predict "Dự đoán trước khi đọc"
     xPos nhân logit với một hệ số giảm theo cấp số mũ của khoảng cách. ALiBi trừ khỏi logit một lượng tăng tuyến tính theo khoảng cách. Khi $L\to\infty$, hai cách có cùng khiến token xa mất hết ảnh hưởng không?
 

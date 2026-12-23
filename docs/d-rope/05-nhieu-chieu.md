@@ -5,6 +5,11 @@
     - Chứng minh được giới hạn của axial RoPE: bản đồ attention luôn tách biến theo trục.
     - Hiểu vì sao các phép quay không giao hoán (LieRE) đánh đổi tính tương đối lấy khả năng biểu diễn.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Ảnh cần hai tọa độ, video cần thêm thời gian. Trải thành một chiều sẽ làm mất quan hệ giữa các ô gần nhau.
+    - Cách chia kênh theo trục đơn giản và phổ biến, nhưng khó mô tả quan hệ chéo trong một đầu attention.
+    - Khi đổi độ phân giải lúc triển khai, hãy đánh giá lại trên đúng độ phân giải đó.
+
 !!! predict "Dự đoán trước khi đọc"
     1. Ảnh có vị trí $(x,y)$. Axial RoPE dùng nửa số kênh cho $x$, nửa còn lại cho $y$. Có viết được một đầu attention nhìn **đúng hai** ô $(+4,+4)$ và $(-4,-4)$ không?
     2. Phép quay trong không gian 3 chiều trở lên nói chung không giao hoán. Điều đó tốt hay xấu cho position embedding?

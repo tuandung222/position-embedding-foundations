@@ -5,6 +5,11 @@
     - Biết nới lỏng giả thiết nào thì thu được xPos, và vì sao nới lỏng đó phải trả giá khi attention nhìn hai chiều.
     - Cài đặt được RoPE không dựng ma trận, và nhận ra lỗi hoán vị kênh khi chuyển trọng số giữa hai thư viện.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - RoPE quay query và key theo vị trí, sao cho điểm khớp chỉ phụ thuộc khoảng cách.
+    - Dịch toàn bộ vị trí, chẳng hạn do đệm bên trái, không làm đổi attention nếu phần đệm đã được che đúng.
+    - Phần lớn mô hình ngôn ngữ mở gần đây dùng RoPE, nên hiểu `rope_theta` và `rope_scaling` là đủ cho nhiều việc. Xem [Đọc config và chọn mô hình](../ung-dung/02-doc-config.md).
+
 !!! predict "Dự đoán trước khi đọc"
     1. RoPE nhân query với ma trận quay phụ thuộc vị trí **tuyệt đối** $m$. Vì sao kết quả lại chỉ phụ thuộc $m-n$?
     2. Ngoài phép quay, có họ ma trận $R(m)$ nào khác cho $\langle R(m)q,R(n)k\rangle$ chỉ phụ thuộc $m-n$ với mọi $q,k$ không?

@@ -5,6 +5,11 @@
     - Hiểu ALiBi như một cửa sổ mềm có độ rộng tính được, và nói rõ được "ngoại suy độ dài" của nó có nghĩa gì.
     - Biết kernel xác định dương có điều kiện (CPD) đóng góp gì cho KERPLE, và không đóng góp gì.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - ALiBi hoạt động như một cửa sổ mềm: token càng xa càng ít ảnh hưởng.
+    - Perplexity ổn định trên văn bản dài có thể chỉ do mô hình bỏ qua phần xa. Cần đo riêng khả năng tìm thông tin ở xa.
+    - Phương pháp này hợp với tác vụ mà phần gần nhất quan trọng nhất.
+
 !!! predict "Dự đoán trước khi đọc"
     1. So ba bias $-\Delta/64$, $-2\ln(1+\Delta)$ và $-\tfrac12\ln(1+\Delta)$. Cái nào giữ attention ở gần khi $L\to\infty$?
     2. ALiBi huấn luyện ở độ dài 1024 và chạy ở độ dài 4096 mà perplexity không tăng. Kết quả này có chứng tỏ mô hình đang dùng thông tin cách xa 3000 token không?

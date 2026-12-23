@@ -4,6 +4,11 @@
     - Giải thích được vì sao bảng embedding học được mạnh hơn sinusoidal về khả năng biểu diễn nhưng yếu hơn về khả năng tổng quát hóa ra ngoài độ dài đã thấy.
     - Đo được một bảng embedding bất kỳ "tương đối" đến mức nào bằng phép chiếu lên không gian Toeplitz.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Vị trí chưa xuất hiện khi huấn luyện không được học gì, và mô hình không cảnh báo.
+    - Trước khi triển khai BERT hay ViT, hãy so độ dài hoặc độ phân giải của dữ liệu thật với dữ liệu huấn luyện.
+    - Danh sách kiểm tra có ở trang [Lỗi thường gặp](../ung-dung/05-loi-thuong-gap.md).
+
 !!! predict "Dự đoán trước khi đọc"
     1. Huấn luyện một mô hình kiểu GPT-2 với bảng 1024 vị trí, nhưng mọi chuỗi huấn luyện chỉ dài 512. Vector ở vị trí 700 sẽ thế nào sau khi huấn luyện xong?
     2. Không hề ép buộc, liệu bảng học được có tự trở nên gần Toeplitz không? Điều gì trong dữ liệu quyết định việc này?

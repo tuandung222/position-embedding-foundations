@@ -1,10 +1,12 @@
 # Cách học
 
+Trang này dành cho lối đọc toán học. Người chỉ cần phần ứng dụng có thể đi thẳng tới [Dành cho Data Scientist](ung-dung/index.md).
+
 ## Quy trình cho mỗi bài
 
 Mỗi bài cần khoảng hai đến ba buổi, không học một mạch.
 
-1. **Dự đoán.** Trả lời các câu hỏi đầu bài ra giấy, kèm mức tự tin. Sai cũng ghi lại, vì chỗ sai mà tự tin cao là chỗ cần học nhất.
+1. **Dự đoán.** Trả lời các câu hỏi đầu bài ra giấy, kèm mức tự tin. Sai cũng ghi lại, vì chỗ sai mà tự tin cao là chỗ cần học nhất. Chưa mở hộp **Ý chính cho người làm ứng dụng**, vì hộp này có thể lộ đáp án.
 2. **Đọc phát biểu, gấp chứng minh.** Đọc đến một định lý thì dừng. Tự chứng minh ít nhất 15 phút. Bí thì mở phần gợi ý, thêm 10 phút nữa mới mở chứng minh.
 3. **Làm kata.** Viết code từ trí nhớ trong `katas/bai_lam.py`. Test kiểm tra tính chất toán học, không so với một đáp án cố định.
 4. **Làm bài tập.** Ít nhất một bài mức Trung bình. Viết lời giải đầy đủ trước khi mở phần Lời giải.

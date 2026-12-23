@@ -5,6 +5,11 @@
     - Chứng minh được: tần số cấp số nhân cho độ tương tự giảm tuyến tính theo **logarit** của khoảng cách, và đó là cách phân bố duy nhất không ưu tiên thang độ dài nào.
     - Chỉ ra chính xác khi nào attention trên sinusoidal là thuần tương đối, và vì sao một ma trận $W_q W_k^\top$ bất kỳ hầu như không thỏa điều kiện đó.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Mỗi vị trí được mô tả bằng nhiều sóng nhanh chậm khác nhau. Sóng nhanh phân biệt chỗ gần, sóng chậm phân biệt chỗ xa.
+    - Công thức nhận được vị trí là số thực, nên dùng được với thời điểm của sự kiện nếu chọn đúng đơn vị.
+    - Tính được vector cho vị trí 10 000 chưa có nghĩa là mô hình đã học cách dùng nó.
+
 !!! predict "Dự đoán trước khi đọc"
     1. Với $d=512$ và base 10000, $\langle e(p), e(p+10)\rangle$ còn khoảng bao nhiêu phần trăm so với $\langle e(p),e(p)\rangle$? Còn $\langle e(p), e(p+100)\rangle$?
     2. Kênh nhanh nhất có $\omega = 1$, chu kỳ $2\pi \approx 6.28$ token. Vậy riêng cặp kênh này có gán trùng vector cho hai vị trí khác nhau không?

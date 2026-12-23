@@ -6,6 +6,11 @@
     - Chứng minh được cận sai số nội suy của Position Interpolation với hằng số đúng.
     - Tách bạch phần nào của YaRN có lý do toán học, phần nào là hằng số đo bằng thực nghiệm.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Khi vượt độ dài gốc, chỉ các kênh quay chậm gặp góc quay lạ. YaRN sửa chủ yếu các kênh đó, còn PI nén tất cả.
+    - Chỉ bật kéo dài khi cần, rồi đo lại cả văn bản dài lẫn văn bản ngắn.
+    - Hàm `rope_report` ở trang [Đọc config và chọn mô hình](../ung-dung/02-doc-config.md) đếm số kênh bị ảnh hưởng từ config.
+
 !!! predict "Dự đoán trước khi đọc"
     Mô hình huấn luyện với $L=4096$, nay chạy ở $8L$ mà không huấn luyện lại.
 

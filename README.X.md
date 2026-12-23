@@ -6,6 +6,7 @@ Mục tiêu là tự suy ra được từng công thức từ yêu cầu ban đ�
 
 - **14 bài phân tích phương pháp và tổng hợp, 1 bài đọc paper có kiểm chứng, 24 câu vấn đáp, 2 phụ lục.** Mỗi bài có câu hỏi dự đoán, định lý kèm chứng minh gập lại, phần hiểu sai thường gặp và bài tập có lời giải.
 - **Mỗi định lý đánh số có ít nhất một test cùng số hiệu.** Định lý D1.1 nằm ở `test_D1_1_*`. CI kiểm tra không định lý nào thiếu test.
+- **Phần riêng cho Data Scientist.** Năm trang về ý chính, đọc config, ngữ cảnh dài và RAG, dữ liệu ngoài văn bản, lỗi thường gặp. Không yêu cầu đọc chứng minh. Bắt đầu ở [docs/ung-dung/index.md](docs/ung-dung/index.md).
 - **10 kata viết code.** Test chấm bằng tính chất toán học, không so với đáp án cố định.
 
 ## Bắt đầu

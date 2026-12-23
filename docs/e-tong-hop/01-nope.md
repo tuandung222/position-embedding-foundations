@@ -5,6 +5,10 @@
     - Dựng được một lớp attention đếm vị trí mà không dùng position embedding nào.
     - Phân biệt "biểu diễn được", "học được" và "bền với sai số số học".
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Mô hình sinh văn bản có thể tự suy ra một phần vị trí nhờ chỉ nhìn về phía trước. Encoder kiểu BERT thì không.
+    - Bỏ position embedding cho kết quả tốt trên một số tác vụ suy luận với mô hình huấn luyện từ đầu. Đó chưa phải lý do để bỏ nó khỏi một mô hình có sẵn.
+
 !!! predict "Dự đoán trước khi đọc"
     Decoder nhân quả 12 lớp, không position embedding, không token BOS. Đưa vào chuỗi "a a a a a a a a". Mô hình có đếm được số chữ a không?
 

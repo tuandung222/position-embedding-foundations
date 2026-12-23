@@ -5,6 +5,11 @@
     - Phân biệt "đẳng biến" với "bất biến", và biết mỗi khái niệm gây hậu quả gì cho mô hình.
     - Giải thích được mask nhân quả phá đối xứng đến mức nào: một lớp vẫn chưa đọc được thứ tự, hai lớp thì đọc được.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Không có thông tin vị trí, encoder chỉ thấy một túi từ. Đổi thứ tự từ không làm đổi embedding trung bình của câu.
+    - Dữ liệu vốn không có thứ tự thì nên bỏ position embedding.
+    - Xáo trộn đầu vào rồi đo lại là cách đơn giản để biết mô hình có dùng thứ tự không. Xem [Dữ liệu ngoài văn bản](../ung-dung/04-du-lieu-khac.md).
+
 !!! predict "Dự đoán trước khi đọc"
     Viết câu trả lời ra giấy, kèm mức tự tin từ 0 đến 100%.
 

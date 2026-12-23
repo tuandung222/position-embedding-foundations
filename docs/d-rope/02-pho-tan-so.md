@@ -5,6 +5,11 @@
     - Đọc đúng cận Abel trong RoFormer: nó chặn đại lượng nào, và không nói gì về đại lượng nào.
     - Tính được bao nhiêu kênh "chưa quay hết một vòng" trong cửa sổ huấn luyện, con số làm nền cho bài D4.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - RoPE không tự làm mô hình ưu tiên token gần. Mô hình có thể học để nhìn vào token ở khoảng cách bất kỳ.
+    - Tăng `rope_theta` dành nhiều kênh hơn cho nội dung và khoảng cách xa, đổi lại còn ít kênh hơn cho vị trí ở gần.
+    - Đây là tham số cố định theo lúc huấn luyện. Tự đổi nó khi suy luận mà không kiểm tra thường làm hỏng mô hình.
+
 !!! predict "Dự đoán trước khi đọc"
     1. Lấy $q,k$ ngẫu nhiên từ phân phối chuẩn. Độ lệch chuẩn của logit RoPE ở $\Delta=1000$ so với ở $\Delta=0$: nhỏ hơn, bằng, hay lớn hơn?
     2. Một đầu attention RoPE có thể ưu tiên **đúng** token cách 600 vị trí, hơn mọi token gần hơn, không?

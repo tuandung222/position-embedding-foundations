@@ -67,6 +67,13 @@ extra_css:
 nav:
   - Trang chủ: index.md
   - Cách học: cach-hoc.md
+  - Cho Data Scientist:
+      - ung-dung/index.md
+      - "Mười ý chính": ung-dung/01-muoi-y-chinh.md
+      - "Đọc config và chọn mô hình": ung-dung/02-doc-config.md
+      - "Ngữ cảnh dài và RAG": ung-dung/03-ngu-canh-dai.md
+      - "Dữ liệu ngoài văn bản": ung-dung/04-du-lieu-khac.md
+      - "Lỗi thường gặp": ung-dung/05-loi-thuong-gap.md
   - "A. Nền tảng":
       - "A1. Đối xứng hoán vị của self-attention": a-nen-tang/01-doi-xung-hoan-vi.md
       - "A2. Tính tương đối và không gian thiết kế": a-nen-tang/02-tinh-tuong-doi.md

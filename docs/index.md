@@ -4,6 +4,11 @@ Bài giảng tiếng Việt về nền tảng toán học của các phép posit
 
 Mục tiêu là **tự suy ra được** từng công thức từ yêu cầu ban đầu, biết nó đảm bảo điều gì, và biết nó không đảm bảo điều gì. Đọc lướt repo này sẽ không thu được nhiều: mỗi bài mở đầu bằng câu hỏi dự đoán, chứng minh được gập lại để người học tự làm trước, và mỗi định lý đánh số đều có một test chạy được.
 
+## Hai lối đọc
+
+- **Hiểu sâu nền tảng toán học:** bắt đầu từ [Cách học](cach-hoc.md), rồi đi theo lộ trình bên dưới.
+- **Dùng cho công việc Data Science:** bắt đầu từ [Dành cho Data Scientist](ung-dung/index.md). Phần này trình bày ý chính, cách đọc config, cách đo và các lỗi thường gặp, không yêu cầu đọc chứng minh.
+
 ## Ba câu hỏi xuyên suốt
 
 1. Phương pháp này là lời giải của **yêu cầu** nào?
@@ -33,7 +38,7 @@ Mục tiêu là **tự suy ra được** từng công thức từ yêu cầu ban
 
 Thứ tự phụ thuộc: A1 → A2 → B1 là nền chung. Sau đó phần C và phần D độc lập với nhau, trừ bài D3 cần C3. Phần E cần tất cả.
 
-## Kiến thức cần có
+## Kiến thức cần có cho lối đọc toán học
 
 - Đại số tuyến tính: ma trận trực giao, trị riêng, hình chiếu vuông góc.
 - Giải tích: tích phân, khai triển Taylor, hội tụ của chuỗi.

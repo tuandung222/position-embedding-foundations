@@ -20,5 +20,9 @@ Năm ghi ở đây là năm xuất hiện trên arXiv. Cột cuối là bài gi�
 | Ostmeier et al. (2024). *LieRE: Lie Rotational Positional Encodings* | [2406.10322](https://arxiv.org/abs/2406.10322) | D5 |
 | Wang et al. (2024). *Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution* | [2409.12191](https://arxiv.org/abs/2409.12191) | D5 |
 | Barbero et al. (2024). *Round and Round We Go! What makes Rotary Positional Encodings useful?* | [2410.06205](https://arxiv.org/abs/2410.06205) | D2 |
+| Zeng et al. (2022). *Are Transformers Effective for Time Series Forecasting?* | [2205.13504](https://arxiv.org/abs/2205.13504) | Ứng dụng |
+| Liu et al. (2023). *Lost in the Middle: How Language Models Use Long Contexts* | [2307.03172](https://arxiv.org/abs/2307.03172) | Ứng dụng |
+| Hsieh et al. (2024). *RULER: What's the Real Context Size of Your Long-Context Language Models?* | [2404.06654](https://arxiv.org/abs/2404.06654) | Ứng dụng |
+| Modarressi et al. (2025). *NoLiMa: Long-Context Evaluation Beyond Literal Matching* | [2502.05167](https://arxiv.org/abs/2502.05167) | Ứng dụng |
 
 Code được đối chiếu: hàm `_relative_position_bucket` trong [Hugging Face Transformers](https://github.com/huggingface/transformers/blob/main/src/transformers/models/t5/modeling_t5.py) (bài C2) và [xpos_relative_position.py](https://github.com/microsoft/torchscale/blob/main/torchscale/component/xpos_relative_position.py) của torchscale (bài D3).

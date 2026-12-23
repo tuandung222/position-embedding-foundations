@@ -5,6 +5,10 @@
     - Giải thích được hậu quả của phép cắt khoảng cách (*clipping*): những gì một lớp không còn phân biệt được.
     - Tự dẫn lại được mẹo dịch hàng (*relative shift*) bằng số học chỉ số, thay vì thuộc lòng đoạn code.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Mô hình học theo khoảng cách giữa hai token, nên một quy luật học ở đầu văn bản dùng lại được ở cuối.
+    - Khi khoảng cách bị cắt ở 16, một lớp không phân biệt được token cách 20 bước với token cách 200 bước. Nội dung và các lớp sau phải bù phần này.
+
 !!! predict "Dự đoán trước khi đọc"
     1. Transformer-XL xử lý văn bản theo từng đoạn và giữ lại hidden state của đoạn trước. Điều gì hỏng nếu nó vẫn dùng sinusoidal cộng vào embedding, mỗi đoạn đánh số lại từ 0?
     2. Shaw et al. cắt khoảng cách tại $k=16$. Một lớp như vậy có phân biệt được từ ở cách 20 token với từ ở cách 200 token không?

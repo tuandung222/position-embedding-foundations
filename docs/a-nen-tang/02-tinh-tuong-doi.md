@@ -6,6 +6,10 @@
     - Hiểu vì sao embedding hữu hạn chiều không thể cho độ tương tự giảm mãi về 0.
     - Dùng khung song affine để đặt mọi phương pháp trong khóa học vào cùng một bảng.
 
+??? info "Ý chính cho người làm ứng dụng"
+    - Vị trí tương đối là một giả định: chỉ khoảng cách có ý nghĩa, còn đứng thứ mấy thì không.
+    - Giả định này hợp với văn bản dài và chuỗi thời gian. Nó bỏ mất thông tin khi vị trí tuyệt đối quan trọng, chẳng hạn biểu mẫu cố định hoặc các cột của bảng.
+
 !!! predict "Dự đoán trước khi đọc"
     1. Tìm một họ vector $e(0), e(1), e(2), \dots \in \mathbb{R}^d$ sao cho $\langle e(m), e(n)\rangle$ chỉ phụ thuộc $m-n$. Có bao nhiêu họ như vậy?
     2. Có thể chọn $e$ hữu hạn chiều để $\langle e(m), e(n)\rangle = e^{-|m-n|}$ với **mọi** số nguyên $m, n$ không?

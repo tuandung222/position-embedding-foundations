@@ -52,3 +52,11 @@ def test_quy_uoc_van_phong():
         text = page.read_text()
         assert "\u2014" not in text, f"{page.name}: có gạch ngang dài"
         assert not re.search(r"\btôi\b", text, re.I), f"{page.name}: xưng tôi"
+
+
+def test_moi_bai_phuong_phap_co_y_chinh_ung_dung():
+    lessons = [p for p in PAGES if p.parent.name[:2] in ("a-", "b-", "c-", "d-")]
+    lessons.append(DOCS / "e-tong-hop" / "01-nope.md")
+    assert len(lessons) == 13
+    for page in lessons:
+        assert page.read_text().count('??? info "Ý chính cho người làm ứng dụng"') == 1, page.name
