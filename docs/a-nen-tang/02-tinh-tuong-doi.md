@@ -125,18 +125,54 @@ Và đây là vị trí của các phương pháp sẽ học:
 
 Bảng này cho thấy RoPE và họ bias nằm ở **hai góc khác nhau** của không gian thiết kế: RoPE chỉ chỉnh $A$, bias chỉ chỉnh $d$. Mỗi bên làm được những điều bên kia không làm được trong một lớp, và chúng có thể dùng cùng nhau. Sinusoidal không nằm trong bảng vì sau khi qua $W_q, W_k$ nó thường **không** thuần tương đối; bài B1 chỉ ra chính xác khi nào thì có.
 
-## 5. Kiểm chứng bằng code
+## 5. Cosine, tích vô hướng và Euclid
 
-`test_A2_1_*` dựng embedding từ một ma trận trực giao ngẫu nhiên, xác nhận Gram là Toeplitz, rồi đi ngược lại: chỉ từ bảng embedding khôi phục được $Q$. `test_A2_3_*` quét $\Delta$ đến 200 000 và thấy $f$ quay lại trên 99.9% giá trị $f(0)$.
+Bài này đo độ khớp bằng tích vô hướng. Khoảng cách Euclid có cho kết quả khác không? Câu trả lời khác nhau giữa vector vị trí và cặp query, key.
 
-## 6. Hiểu sai thường gặp
+**Vector vị trí: ba cách đo tương đương.** Khi $\langle e(m),e(n)\rangle = f(m-n)$, mọi $e(n)$ có cùng độ dài $\sqrt{f(0)}$ (Bài tập 1), nên
+
+$$
+\lVert e(m)-e(n)\rVert^2 = 2f(0)-2f(m-n), \qquad \cos\big(e(m),e(n)\big) = \frac{f(m-n)}{f(0)} .
+$$
+
+Biết một đại lượng là suy ra được hai đại lượng còn lại.
+
+**Query và key: ba cách đo khác nhau.** Độ dài của $q$ và $k$ không bị ràng buộc. Khai triển bình phương:
+
+$$
+-\tfrac12\lVert q-k\rVert^2 = q^\top k-\tfrac12\lVert q\rVert^2-\tfrac12\lVert k\rVert^2 .
+$$
+
+Số hạng $\lVert q\rVert^2$ giống nhau trên cả hàng nên biến mất qua softmax. Số hạng $\lVert k\rVert^2$ ở lại và trừ điểm các key dài. Vậy attention theo Euclid là attention theo tích vô hướng cộng một bias phụ thuộc độ dài của key. Nó nằm ngoài khung song affine vì có số hạng bậc hai theo $k$. Còn cosine bỏ hẳn độ dài của cả $q$ lẫn $k$, nên query không thể tự làm attention sắc hơn bằng cách dài ra.
+
+Ba lý do hay được nêu để chọn cosine hoặc tích vô hướng cần nói lại cho đúng:
+
+- **"Euclid không tính nhanh được bằng phép nhân ma trận."** Theo khai triển trên, chỉ cần $QK^\top$ và hai vector độ dài. Chi phí thêm rất nhỏ.
+- **"Cosine tránh được hiện tượng các khoảng cách dồn lại ở chiều cao."** Cosine giữa hai vector chuẩn ngẫu nhiên cũng dồn về 0, với độ lệch chuẩn $1/\sqrt d$. Trên vector đã chuẩn hóa, cosine và Euclid cho cùng thứ hạng. Lợi ích của cosine là bỏ qua độ dài, có ích khi độ dài là nhiễu.
+- **"Có LayerNorm thì tích vô hướng chính là cosine."** LayerNorm đưa các vector về cùng độ dài trước khi nhân hệ số học được. Sau hệ số đó và $W_q, W_k$, độ dài của $q$ và $k$ lại khác nhau.
+
+| $d$ | Euclid: độ lệch chuẩn chia trung bình | Cosine: độ lệch chuẩn |
+|---:|---:|---:|
+| 3 | 0.42 | 0.58 |
+| 30 | 0.13 | 0.18 |
+| 1000 | 0.02 | 0.03 |
+
+Bảng đo trên 20 000 cặp vector độc lập lấy từ $\mathcal N(0,I)$.
+
+Cũng cần phân biệt $\cos(\Delta\theta_k)$ trong Định lý A2.2 với độ tương tự cosine. Cái đầu đến từ góc quay của một cặp kênh. Độ tương tự cosine giữa hai vector vị trí là trung bình có trọng số của các $\cos(\Delta\theta_k)$ đó, cùng phần hằng và phần đổi dấu nếu có, vì mỗi cặp kênh quay một góc riêng.
+
+## 6. Kiểm chứng bằng code
+
+`test_A2_1_*` dựng embedding từ một ma trận trực giao ngẫu nhiên, xác nhận Gram là Toeplitz, rồi đi ngược lại: chỉ từ bảng embedding khôi phục được $Q$. `test_A2_3_*` quét $\Delta$ đến 200 000 và thấy $f$ quay lại trên 99.9% giá trị $f(0)$. Các test `test_do_do_*` kiểm tra mục 5: đẳng thức khoảng cách, attention theo Euclid, số liệu trong bảng và độ dài của query sau LayerNorm.
+
+## 7. Hiểu sai thường gặp
 
 !!! warning "Các phát biểu cần sửa"
     - **"Chọn sin/cos vì nó mượt và bị chặn."** Rất nhiều hàm mượt và bị chặn. Lý do mạnh hơn là Định lý A2.2: không còn lựa chọn nào khác nếu muốn tích vô hướng chỉ phụ thuộc khoảng cách.
     - **"Vị trí tương đối luôn tốt hơn tuyệt đối."** Đây là giả định về dữ liệu. Tác vụ cần biết "token thứ nhất" sẽ thiệt nếu mô hình thuần tương đối và không có mốc nào khác.
     - **"Toeplitz nghĩa là suy giảm theo khoảng cách."** Toeplitz chỉ nói giá trị phụ thuộc $\Delta$, không nói phụ thuộc thế nào.
 
-## 7. Bài tập
+## 8. Bài tập
 
 1. **(Cơ bản)** Chứng minh $\lVert e(n)\rVert$ là hằng số theo $n$ nếu $\langle e(m),e(n)\rangle = f(m-n)$. Suy ra $|f(\Delta)| \le f(0)$.
 2. **(Cơ bản)** Với $d = 1$, liệt kê mọi embedding bất biến tịnh tiến.

@@ -1,10 +1,12 @@
 import itertools
 
 import numpy as np
+import pytest
 from conftest import random_orthogonal
 from scipy.linalg import schur
 
-from pefound.attention import causal_mask, self_attention
+from pefound.absolute import sinusoidal
+from pefound.attention import causal_mask, self_attention, softmax
 from pefound.rotary import rope_logit
 from pefound.toy import ToyTransformer
 
@@ -121,3 +123,44 @@ def test_P1_2_ho_giao_hoan_cheo_khoi_dong_thoi(rng):
     block = z.T @ r2 @ z
     allowed = np.kron(np.eye(3), np.ones((2, 2))).astype(bool)
     assert np.abs(block[~allowed]).max() < 1e-10
+
+
+def test_do_do_vector_vi_tri_tuong_duong():
+    e = sinusoidal(np.arange(50), 32)
+    gram, f0 = e @ e.T, 16.0
+    dist2 = ((e[:, None] - e[None]) ** 2).sum(-1)
+    assert np.allclose(np.diag(gram), f0)
+    assert np.allclose(dist2, 2 * f0 - 2 * gram)
+
+
+def test_do_do_attention_euclid_la_tich_vo_huong_cong_bias(rng):
+    q, k = rng.normal(size=(5, 8)), rng.normal(size=(20, 8))
+    euclid = -((q[:, None] - k[None]) ** 2).sum(-1) / 2
+    dot = q @ k.T
+    assert np.allclose(softmax(euclid), softmax(dot - (k**2).sum(1) / 2))
+    assert np.abs(softmax(euclid) - softmax(dot)).max() > 0.05
+
+
+@pytest.mark.parametrize(
+    ("dim", "euclid", "cosine"), [(3, 0.42, 0.58), (30, 0.13, 0.18), (1000, 0.02, 0.03)]
+)
+def test_do_do_deu_don_lai_o_chieu_cao(rng, dim, euclid, cosine):
+    a, b = rng.normal(size=(2, 20_000, dim))
+    dist = np.linalg.norm(a - b, axis=1)
+    cos = (a * b).sum(1) / np.linalg.norm(a, axis=1) / np.linalg.norm(b, axis=1)
+    assert dist.std() / dist.mean() == pytest.approx(euclid, abs=0.008)
+    assert cos.std() == pytest.approx(cosine, abs=0.008)
+    assert cos.std() == pytest.approx(1 / np.sqrt(dim), rel=0.03)
+
+
+def test_do_do_layernorm_khong_giu_do_dai_query(rng):
+    x = rng.normal(size=(500, 64)) * rng.uniform(0.2, 5, size=(500, 1))
+    x = (x - x.mean(1, keepdims=True)) / x.std(1, keepdims=True)
+    gain, w_q = np.exp(rng.normal(size=64)), rng.normal(size=(64, 16))
+
+    def spread(v):
+        length = np.linalg.norm(v, axis=1)
+        return length.std() / length.mean()
+
+    assert spread(x) < 1e-12
+    assert spread(x * gain @ w_q) > 0.1
