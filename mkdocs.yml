@@ -1,0 +1,102 @@
+site_name: Position Embedding Foundations
+site_description: Bài giảng tiếng Việt về nền tảng toán học của các phép position embedding trong Transformer, có chứng minh, code kiểm chứng và bài tập.
+site_url: https://tuandung222.github.io/position-embedding-foundations/
+repo_url: https://github.com/tuandung222/position-embedding-foundations
+repo_name: position-embedding-foundations
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: vi
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Chế độ tối
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Chế độ sáng
+  icon:
+    repo: fontawesome/brands/github
+
+validation:
+  links:
+    anchors: warn
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Trang chủ: index.md
+  - Cách học: cach-hoc.md
+  - "A. Nền tảng":
+      - "A1. Đối xứng hoán vị của self-attention": a-nen-tang/01-doi-xung-hoan-vi.md
+      - "A2. Tính tương đối và không gian thiết kế": a-nen-tang/02-tinh-tuong-doi.md
+  - "B. Vị trí tuyệt đối":
+      - "B1. Sinusoidal": b-tuyet-doi/01-sinusoidal.md
+      - "B2. Embedding học được": b-tuyet-doi/02-hoc-duoc.md
+  - "C. Vị trí tương đối":
+      - "C1. Shaw và Transformer-XL": c-tuong-doi/01-shaw-transformer-xl.md
+      - "C2. Bias theo bucket của T5": c-tuong-doi/02-t5.md
+      - "C3. ALiBi và KERPLE": c-tuong-doi/03-alibi-kerple.md
+  - "D. RoPE":
+      - "D1. Suy ra RoPE từ yêu cầu": d-rope/01-suy-ra-rope.md
+      - "D2. Phổ tần số và chuyện suy giảm": d-rope/02-pho-tan-so.md
+      - "D3. xPos": d-rope/03-xpos.md
+      - "D4. Kéo dài ngữ cảnh: PI, NTK, YaRN": d-rope/04-keo-dai-ngu-canh.md
+      - "D5. RoPE nhiều chiều": d-rope/05-nhieu-chieu.md
+  - "E. Tổng hợp":
+      - "E1. Transformer không position embedding": e-tong-hop/01-nope.md
+      - "E2. Bản đồ so sánh": e-tong-hop/02-ban-do.md
+      - "E3. Đọc paper có kiểm chứng": e-tong-hop/03-doc-paper.md
+      - "E4. Vấn đáp": e-tong-hop/04-van-dap.md
+  - Lời giải:
+      - loi-giai/index.md
+      - "Phần A": loi-giai/a.md
+      - "Phần B": loi-giai/b.md
+      - "Phần C": loi-giai/c.md
+      - "Phần D": loi-giai/d.md
+      - "Phần E": loi-giai/e.md
+  - Phụ lục:
+      - "P1. Dạng chuẩn của ma trận trực giao": phu-luc/01-dang-chuan.md
+      - "P2. Kernel xác định dương có điều kiện": phu-luc/02-cpd.md
+      - "Ký hiệu và thuật ngữ": phu-luc/ky-hieu.md
+      - "Tài liệu gốc": phu-luc/tai-lieu.md
